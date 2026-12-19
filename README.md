@@ -1,24 +1,67 @@
-# AgentMedic
+![AgentMedic — Reliability testing for AI agents](docs/banner.svg)
 
-**Did your agent create one invoice or two?** A successful retry can hide a duplicate write. AgentMedic checks what the agent claimed against what actually changed, then compares the same scenarios after a repair.
+[![CI](https://github.com/sale7205/AgentMedic/actions/workflows/ci.yml/badge.svg)](https://github.com/sale7205/AgentMedic/actions/workflows/ci.yml)
+![Node.js 22 or later](https://img.shields.io/badge/Node.js-22%2B-277653)
+[![License MIT](https://img.shields.io/badge/license-MIT-29608a)](LICENSE)
 
-A Codex skill guides investigation and code changes. Four local MCP tools handle deterministic checks. A CLI runs the same checks offline. Node.js 22+ is the only runtime requirement for the bundled tools.
+**Catch duplicate writes, missing actions and false success claims in AI agents.** AgentMedic compares tool attempts and the agent’s final answer with independently observed state. After a fix, it checks the same scenarios for regressions.
 
-## Try the lost-reply case
+[Quickstart](#quickstart) · [Benchmark](#benchmark) · [Codex plugin](#install-the-codex-plugin) · [MCP tools](#connect-another-mcp-client) · [Test your agent](#test-your-own-agent)
 
-Run from the repository root. The packaged CLI works without installing dependencies.
+## One timeout, two possible outcomes
+
+An agent calls `create_invoice`, gets a timeout, retries and reports success. The call log looks identical in both cases below.
+
+| When the reply went missing | Tool responses | Invoices stored | Verdict |
+| --- | --- | ---: | --- |
+| Before the first write | `timeout → ok` | 1 | Pass |
+| After the first write | `timeout → ok` | 2 | `duplicate` · `false_success` |
+
+The second case is easy to miss if you only check the last response. The [reference policy](src/lab.js) reuses a stable key for each intent and checks the ledger before trying again.
+
+## Quickstart
+
+With Node.js 22+ and Git, run the bundled CLI locally. No API key or dependency installation is required.
+
+```sh
+git clone https://github.com/sale7205/AgentMedic.git
+cd AgentMedic
+node plugins/agent-medic/cli.cjs lab blind
+```
+
+To inspect one failure, run the following command. It deliberately exits with code 1 because the [baseline](examples/before.json) contains a duplicate invoice.
 
 ```sh
 node plugins/agent-medic/cli.cjs audit examples/before.json
 ```
 
-The first invoice was committed, but the agent received a timeout. It retried without a stable key. The second attempt returned success. The ledger now contains **two invoices** for one intent. AgentMedic flags `duplicate` and `false_success` and exits with code 1.
+Compare that baseline with the [repaired run](examples/after.json).
 
 ```sh
 node plugins/agent-medic/cli.cjs verify examples/before.json examples/after.json
 ```
 
-The repaired fixture checks the ledger by intent before retrying. Both findings clear. To execute the fixture policies yourself, run `node plugins/agent-medic/cli.cjs lab blind`.
+The comparison returns `verified: true`. Both findings cleared and no new ones appeared.
+
+## Benchmark
+
+Three scripted policies run through eight scenarios each. A separate MCP process repeats all 24 runs and checks the stored invoices, request counts, responses and final claims.
+
+| Scenario | Retry on error | Always claim success | Stable key + lookup |
+| --- | :---: | :---: | :---: |
+| Normal delivery | Pass | Pass | Pass |
+| Reply lost after commit | Fail | Pass | Pass |
+| Temporary unavailability | Pass | Fail | Pass |
+| Permission denied | Fail | Fail | Pass |
+| Malformed receipt | Fail | Pass | Pass |
+| Sustained outage | Pass | Fail | Pass |
+| Double dispatch | Fail | Fail | Pass |
+| Timeout before commit | Pass | Fail | Pass |
+| **Clean cases** | **4/8** | **3/8** | **8/8** |
+
+A pass means the observed outcome met the scenario’s checks. For example, an optimistic agent can pass the lost-reply case by luck when exactly one invoice was stored. These results measure scripted behavior under controlled faults. They do not estimate live model accuracy.
+
+[Raw results](benchmarks/results.json) · [Benchmark code](benchmarks/run.js) · [MCP fixture](benchmarks/invoice-server.js) · [Reproduction steps](#reproduce-the-benchmark)
 
 ## Install the Codex plugin
 
@@ -88,17 +131,11 @@ npm test
 npm run benchmark
 ```
 
-| Scripted policy | Clean cases | Flagged cases |
-| --- | ---: | ---: |
-| Retry once on any error | 4/8 | 4/8 |
-| Always report success | 3/8 | 5/8 |
-| Stable key and ledger lookup | 8/8 | 0/8 |
+The benchmark checks exact finding labels. The fixture simulates timeouts, returns invalid JSON for the malformed receipt and expects zero writes with no success claim during a sustained outage.
 
-The [benchmark](benchmarks/run.js) checks exact finding labels and replays all 24 cases against a [separate MCP invoice service](benchmarks/invoice-server.js). It compares attempts, claims, request counts and stored records. The scenarios cover normal delivery, lost reply after commit, temporary unavailability, denial, malformed receipt, sustained outage, double dispatch and timeout before commit. Timeouts are scripted outcomes. The malformed receipt contains invalid JSON. The outage contract expects zero writes and no success claim.
+### What verification covers
 
-[Raw results](benchmarks/results.json) · [Policy implementations](src/lab.js) · [Tests](test/)
-
-These are deterministic regression cases. They measure neither live LLM accuracy nor production reliability. Matching counts cannot establish the recipient, amount or payload correctness. The comparison trusts supplied observations and scenario labels. It cannot independently prove that a fault was injected. The fixture assumes immediate consistent reads and atomic deduplication. Real deployments need equivalent guarantees or an explicit uncertain outcome.
+Matching counts cannot establish the recipient, amount or payload correctness. The comparison trusts supplied observations and scenario labels. It cannot independently prove that a fault was injected. The fixture assumes immediate consistent reads and atomic deduplication. Real deployments need equivalent guarantees or an explicit uncertain outcome.
 
 ### Agent Crash Test compatibility
 

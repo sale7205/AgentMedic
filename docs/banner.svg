@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 220" width="1120" height="220" role="img" aria-labelledby="title">
+<title id="title">AgentMedic — Reliability testing for AI agents</title>
+<defs>
+<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#284053"/></pattern>
+<linearGradient id="fade"><stop stop-color="#0b1624"/><stop offset="1" stop-color="#102a37"/></linearGradient>
+</defs>
+<rect width="1120" height="220" rx="18" fill="url(#fade)"/>
+<rect x="555" width="560" height="220" fill="url(#dots)"/>
+<g font-family="system-ui, sans-serif">
+<text x="52" y="108" font-size="70" font-weight="750" letter-spacing="-3" fill="#f0f7ff">Agent<tspan fill="#63efd2">Medic</tspan></text>
+<text x="56" y="153" font-size="25" fill="#bed1e0">Reliability testing for AI agents</text>
+</g>
+<g fill="none" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path stroke="#ff997e" d="M610 73h59l12-18 14 36 16-60 17 82 12-40h57l12-18 14 36 16-60 17 82 12-40h45"/>
+<path stroke="#63efd2" d="M610 163h59l12-18 14 36 16-60 17 82 12-40h173"/>
+</g>
+<g font-family="monospace" font-size="22" font-weight="bold"><text x="945" y="80" fill="#ff997e">2 writes</text><text x="945" y="170" fill="#63efd2">1 write</text></g>
+</svg>
