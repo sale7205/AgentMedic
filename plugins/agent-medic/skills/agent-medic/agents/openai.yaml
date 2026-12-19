@@ -1,0 +1,4 @@
+interface:
+  display_name: "AgentMedic"
+  short_description: "Diagnose agent failures and verify repairs"
+  default_prompt: "Use $agent-medic to audit this agent for duplicate writes and verify a fix."

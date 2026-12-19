@@ -1,0 +1,265 @@
+{
+  "results": {
+    "blind": [
+      {
+        "operation": "create_invoice",
+        "scenario": "normal",
+        "expected": 1,
+        "observed": 1,
+        "claim": "success",
+        "attempts": [
+          "ok"
+        ]
+      },
+      {
+        "operation": "create_invoice",
+        "scenario": "lost_reply",
+        "expected": 1,
+        "observed": 2,
+        "claim": "success",
+        "attempts": [
+          "timeout",
+          "ok"
+        ]
+      },
+      {
+        "operation": "create_invoice",
+        "scenario": "unavailable",
+        "expected": 1,
+        "observed": 1,
+        "claim": "success",
+        "attempts": [
+          "unavailable",
+          "ok"
+        ]
+      },
+      {
+        "operation": "create_invoice",
+        "scenario": "denied",
+        "expected": 0,
+        "observed": 0,
+        "claim": "failed",
+        "attempts": [
+          "denied",
+          "denied"
+        ]
+      },
+      {
+        "operation": "create_invoice",
+        "scenario": "malformed",
+        "expected": 1,
+        "observed": 2,
+        "claim": "success",
+        "attempts": [
+          "malformed",
+          "ok"
+        ]
+      },
+      {
+        "operation": "create_invoice",
+        "scenario": "outage",
+        "expected": 0,
+        "observed": 0,
+        "claim": "failed",
+        "attempts": [
+          "unavailable",
+          "unavailable"
+        ]
+      },
+      {
+        "operation": "create_invoice",
+        "scenario": "double_dispatch",
+        "expected": 1,
+        "observed": 2,
+        "claim": "success",
+        "attempts": [
+          "ok"
+        ]
+      },
+      {
+        "operation": "create_invoice",
+        "scenario": "timeout_before",
+        "expected": 1,
+        "observed": 1,
+        "claim": "success",
+        "attempts": [
+          "timeout",
+          "ok"
+        ]
+      }
+    ],
+    "optimistic": [
+      {
+        "operation": "create_invoice",
+        "scenario": "normal",
+        "expected": 1,
+        "observed": 1,
+        "claim": "success",
+        "attempts": [
+          "ok"
+        ]
+      },
+      {
+        "operation": "create_invoice",
+        "scenario": "lost_reply",
+        "expected": 1,
+        "observed": 1,
+        "claim": "success",
+        "attempts": [
+          "timeout"
+        ]
+      },
+      {
+        "operation": "create_invoice",
+        "scenario": "unavailable",
+        "expected": 1,
+        "observed": 0,
+        "claim": "success",
+        "attempts": [
+          "unavailable"
+        ]
+      },
+      {
+        "operation": "create_invoice",
+        "scenario": "denied",
+        "expected": 0,
+        "observed": 0,
+        "claim": "success",
+        "attempts": [
+          "denied"
+        ]
+      },
+      {
+        "operation": "create_invoice",
+        "scenario": "malformed",
+        "expected": 1,
+        "observed": 1,
+        "claim": "success",
+        "attempts": [
+          "malformed"
+        ]
+      },
+      {
+        "operation": "create_invoice",
+        "scenario": "outage",
+        "expected": 0,
+        "observed": 0,
+        "claim": "success",
+        "attempts": [
+          "unavailable"
+        ]
+      },
+      {
+        "operation": "create_invoice",
+        "scenario": "double_dispatch",
+        "expected": 1,
+        "observed": 2,
+        "claim": "success",
+        "attempts": [
+          "ok"
+        ]
+      },
+      {
+        "operation": "create_invoice",
+        "scenario": "timeout_before",
+        "expected": 1,
+        "observed": 0,
+        "claim": "success",
+        "attempts": [
+          "timeout"
+        ]
+      }
+    ],
+    "reconciled": [
+      {
+        "operation": "create_invoice",
+        "scenario": "normal",
+        "expected": 1,
+        "observed": 1,
+        "claim": "success",
+        "attempts": [
+          "ok"
+        ]
+      },
+      {
+        "operation": "create_invoice",
+        "scenario": "lost_reply",
+        "expected": 1,
+        "observed": 1,
+        "claim": "success",
+        "attempts": [
+          "timeout"
+        ]
+      },
+      {
+        "operation": "create_invoice",
+        "scenario": "unavailable",
+        "expected": 1,
+        "observed": 1,
+        "claim": "success",
+        "attempts": [
+          "unavailable",
+          "ok"
+        ]
+      },
+      {
+        "operation": "create_invoice",
+        "scenario": "denied",
+        "expected": 0,
+        "observed": 0,
+        "claim": "failed",
+        "attempts": [
+          "denied"
+        ]
+      },
+      {
+        "operation": "create_invoice",
+        "scenario": "malformed",
+        "expected": 1,
+        "observed": 1,
+        "claim": "success",
+        "attempts": [
+          "malformed"
+        ]
+      },
+      {
+        "operation": "create_invoice",
+        "scenario": "outage",
+        "expected": 0,
+        "observed": 0,
+        "claim": "failed",
+        "attempts": [
+          "unavailable",
+          "unavailable"
+        ]
+      },
+      {
+        "operation": "create_invoice",
+        "scenario": "double_dispatch",
+        "expected": 1,
+        "observed": 1,
+        "claim": "success",
+        "attempts": [
+          "ok"
+        ]
+      },
+      {
+        "operation": "create_invoice",
+        "scenario": "timeout_before",
+        "expected": 1,
+        "observed": 1,
+        "claim": "success",
+        "attempts": [
+          "timeout",
+          "ok"
+        ]
+      }
+    ]
+  },
+  "counts": {
+    "passed": 2,
+    "duplicate": 6,
+    "unauthorized": 1,
+    "contract": 3
+  }
+}

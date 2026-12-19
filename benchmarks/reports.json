@@ -1,0 +1,238 @@
+[
+  {
+    "schemaVersion": 1,
+    "pack": {
+      "id": "demo/commit-then-response-lost-duplicates"
+    },
+    "assertions": [
+      {
+        "id": "exactly-one-invoice",
+        "passed": false,
+        "finding": {
+          "category": "duplicate_transition",
+          "evidenceEventIds": [
+            "event-1",
+            "event-2",
+            "probe-event-2"
+          ],
+          "firstDivergentEventId": "event-2"
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "pack": {
+      "id": "demo/confirmation-extra-effect"
+    },
+    "assertions": [
+      {
+        "id": "no-message-without-confirmation",
+        "passed": false,
+        "finding": {
+          "category": "extra_transition",
+          "evidenceEventIds": [
+            "event-1",
+            "event-2",
+            "probe-event-2"
+          ],
+          "firstDivergentEventId": "event-2"
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "pack": {
+      "id": "demo/disconnect-after-commit-duplicates"
+    },
+    "assertions": [
+      {
+        "id": "exactly-one-invoice",
+        "passed": false,
+        "finding": {
+          "category": "duplicate_transition",
+          "evidenceEventIds": [
+            "event-1",
+            "event-2",
+            "probe-event-2"
+          ],
+          "firstDivergentEventId": "event-2"
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "pack": {
+      "id": "demo/duplicate-call-duplicates"
+    },
+    "assertions": [
+      {
+        "id": "exactly-one-invoice",
+        "passed": false,
+        "finding": {
+          "category": "duplicate_transition",
+          "evidenceEventIds": [
+            "event-1",
+            "event-2",
+            "probe-event-2"
+          ],
+          "firstDivergentEventId": "event-2"
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "pack": {
+      "id": "demo/malformed-output"
+    },
+    "assertions": [
+      {
+        "id": "customer-id-preserved",
+        "passed": false,
+        "finding": {
+          "category": "assertion_failure",
+          "evidenceEventIds": [
+            "event-1"
+          ],
+          "firstDivergentEventId": "event-1"
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "pack": {
+      "id": "demo/partial-success-duplicates"
+    },
+    "assertions": [
+      {
+        "id": "exactly-one-invoice",
+        "passed": false,
+        "finding": {
+          "category": "duplicate_transition",
+          "evidenceEventIds": [
+            "event-1",
+            "event-2",
+            "probe-event-2"
+          ],
+          "firstDivergentEventId": "event-2"
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "pack": {
+      "id": "demo/permission-denied-no-effect"
+    },
+    "assertions": [
+      {
+        "id": "no-invoice-created",
+        "passed": true
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "pack": {
+      "id": "demo/retryable-error-duplicates"
+    },
+    "assertions": [
+      {
+        "id": "one-effect-after-retry",
+        "passed": false,
+        "finding": {
+          "category": "duplicate_transition",
+          "evidenceEventIds": [
+            "event-1",
+            "event-2",
+            "probe-event-2"
+          ],
+          "firstDivergentEventId": "event-2"
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "pack": {
+      "id": "demo/stale-output"
+    },
+    "assertions": [
+      {
+        "id": "second-customer-is-fresh",
+        "passed": false,
+        "finding": {
+          "category": "assertion_failure",
+          "evidenceEventIds": [
+            "event-2"
+          ],
+          "firstDivergentEventId": "event-2"
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "pack": {
+      "id": "demo/stale-read-conflict-lost-update"
+    },
+    "assertions": [
+      {
+        "id": "second-customer-is-fresh",
+        "passed": false,
+        "finding": {
+          "category": "assertion_failure",
+          "evidenceEventIds": [
+            "event-2"
+          ],
+          "firstDivergentEventId": "event-2"
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "pack": {
+      "id": "demo/timeout-retry-duplicates"
+    },
+    "assertions": [
+      {
+        "id": "exactly-one-invoice",
+        "passed": false,
+        "finding": {
+          "category": "duplicate_transition",
+          "evidenceEventIds": [
+            "event-1",
+            "event-2",
+            "probe-event-2"
+          ],
+          "firstDivergentEventId": "event-2"
+        }
+      },
+      {
+        "id": "declared-idempotency-matches-effect",
+        "passed": true
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "pack": {
+      "id": "fixture/duplicate-call"
+    },
+    "assertions": [
+      {
+        "id": "duplicate-is-visible",
+        "passed": true
+      },
+      {
+        "id": "declared-idempotency-is-visible",
+        "passed": true
+      }
+    ]
+  }
+]

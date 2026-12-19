@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "agent-medic": { "command": "node", "args": ["./server.cjs"], "cwd": "." }
+  }
+}

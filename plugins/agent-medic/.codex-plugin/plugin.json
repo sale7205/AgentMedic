@@ -1,0 +1,13 @@
+{
+  "name": "agent-medic",
+  "version": "0.1.0",
+  "description": "Audit tool-using agents for retry failures and verify fixes against observed effects.",
+  "license": "MIT",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "AgentMedic",
+    "shortDescription": "Test retry logic and diagnose agent failures",
+    "category": "Developer Tools"
+  }
+}

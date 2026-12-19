@@ -1,0 +1,24 @@
+{
+  "name": "agent-medic",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Find duplicate writes and unsupported success claims in agent runs",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "npm run build && node --test test/*.test.js",
+    "benchmark": "node benchmarks/run.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "prettier": "3.10.3"
+  }
+}

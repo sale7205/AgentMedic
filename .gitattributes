@@ -1,0 +1,3 @@
+*.cjs linguist-generated=true
+benchmarks/*.json linguist-generated=true
+plugins/agent-medic/THIRD_PARTY.txt linguist-generated=true
