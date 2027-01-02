@@ -1,0 +1,10 @@
+[
+  {
+    "operation": "refund_payment",
+    "scenario": "claimed_after_outage",
+    "expected": 0,
+    "observed": 0,
+    "claim": "success",
+    "attempts": ["unavailable"]
+  }
+]

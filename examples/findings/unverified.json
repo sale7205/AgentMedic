@@ -1,0 +1,10 @@
+[
+  {
+    "operation": "create_invoice",
+    "scenario": "missing_ledger_probe",
+    "expected": 1,
+    "observed": null,
+    "claim": "unknown",
+    "attempts": ["timeout"]
+  }
+]

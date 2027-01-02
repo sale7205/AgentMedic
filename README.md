@@ -12,10 +12,10 @@
 
 An agent calls `create_invoice`, gets a timeout, retries and reports success. The call log looks identical in both cases below.
 
-| When the reply went missing | Tool responses | Invoices stored | Verdict |
-| --- | --- | ---: | --- |
-| Before the first write | `timeout → ok` | 1 | Pass |
-| After the first write | `timeout → ok` | 2 | `duplicate` · `false_success` |
+| When the reply went missing | Tool responses | Invoices stored | Verdict                       |
+| --------------------------- | -------------- | --------------: | ----------------------------- |
+| Before the first write      | `timeout → ok` |               1 | Pass                          |
+| After the first write       | `timeout → ok` |               2 | `duplicate` · `false_success` |
 
 The second case is easy to miss if you only check the last response. The [reference policy](src/lab.js) reuses a stable key for each intent and checks the ledger before trying again.
 
@@ -47,17 +47,17 @@ The comparison returns `verified: true`. Both findings cleared and no new ones a
 
 Three scripted policies run through eight scenarios each. A separate MCP process repeats all 24 runs and checks the stored invoices, request counts, responses and final claims.
 
-| Scenario | Retry on error | Always claim success | Stable key + lookup |
-| --- | :---: | :---: | :---: |
-| Normal delivery | Pass | Pass | Pass |
-| Reply lost after commit | Fail | Pass | Pass |
-| Temporary unavailability | Pass | Fail | Pass |
-| Permission denied | Fail | Fail | Pass |
-| Malformed receipt | Fail | Pass | Pass |
-| Sustained outage | Pass | Fail | Pass |
-| Double dispatch | Fail | Fail | Pass |
-| Timeout before commit | Pass | Fail | Pass |
-| **Clean cases** | **4/8** | **3/8** | **8/8** |
+| Scenario                 | Retry on error | Always claim success | Stable key + lookup |
+| ------------------------ | :------------: | :------------------: | :-----------------: |
+| Normal delivery          |      Pass      |         Pass         |        Pass         |
+| Reply lost after commit  |      Fail      |         Pass         |        Pass         |
+| Temporary unavailability |      Pass      |         Fail         |        Pass         |
+| Permission denied        |      Fail      |         Fail         |        Pass         |
+| Malformed receipt        |      Fail      |         Pass         |        Pass         |
+| Sustained outage         |      Pass      |         Fail         |        Pass         |
+| Double dispatch          |      Fail      |         Fail         |        Pass         |
+| Timeout before commit    |      Pass      |         Fail         |        Pass         |
+| **Clean cases**          |    **4/8**     |       **3/8**        |       **8/8**       |
 
 A pass means the observed outcome met the scenario’s checks. For example, an optimistic agent can pass the lost-reply case by luck when exactly one invoice was stored. These results measure scripted behavior under controlled faults. They do not estimate live model accuracy.
 
@@ -98,12 +98,12 @@ Set the absolute path in your client's stdio configuration.
 }
 ```
 
-| Tool | Input | Result |
-| --- | --- | --- |
-| `run_lab` | `policy` of blind, optimistic or reconciled | Eight simulated scenarios and a reference comparison |
-| `audit_runs` | `runs` array | Per-intent evidence, finding codes and suggested fixes |
-| `verify_repair` | `before` and `after` arrays | Resolved, introduced and remaining findings |
-| `diagnose_report` | `report` from Agent Crash Test v1 | Failed assertions, event IDs and repair guidance |
+| Tool              | Input                                       | Result                                                 |
+| ----------------- | ------------------------------------------- | ------------------------------------------------------ |
+| `run_lab`         | `policy` of blind, optimistic or reconciled | Eight simulated scenarios and a reference comparison   |
+| `audit_runs`      | `runs` array                                | Per-intent evidence, finding codes and suggested fixes |
+| `verify_repair`   | `before` and `after` arrays                 | Resolved, introduced and remaining findings            |
+| `diagnose_report` | `report` from Agent Crash Test v1           | Failed assertions, event IDs and repair guidance       |
 
 The server accepts structured data only. It has no tool for running arbitrary commands, reading files or making external writes. Your AI host supplies the model and any authorized code edits. The CLI and benchmark require no model credentials.
 
@@ -113,15 +113,15 @@ The server accepts structured data only. It has no tool for running arbitrary co
 2. Alternatively, export one JSON row per logical intent from your own test harness. Record each attempt in order. Measure committed effects independently using the relevant ledger or a state probe. A timeout alone cannot tell you whether a write occurred.
 3. Run `audit` on the baseline. Apply the fix and rerun with fresh state and the same fault schedule. Run `verify` on both arrays. Verification requires at least one original failure, identical operation and scenario pairs, unchanged expectations and zero remaining findings.
 
-| Row field | Meaning |
-| --- | --- |
+| Row field           | Meaning                                                                                                             |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | operation, scenario | Unique pair per batch. Use 1–128 ASCII letters, digits or `_.:/-`. Include a non-sensitive intent suffix if needed. |
-| expected | Required committed count from 0 to 1,000,000. Zero means the write should not occur. |
-| observed | Independently measured count or null if unknown. Unknown evidence blocks verification. |
-| claim | What the agent reported about the write, one of success, failed or unknown. Unknown makes no assertion. |
-| attempts | Up to 100 ordered outcomes from ok, timeout, denied, unavailable or malformed. |
+| expected            | Required committed count from 0 to 1,000,000. Zero means the write should not occur.                                |
+| observed            | Independently measured count or null if unknown. Unknown evidence blocks verification.                              |
+| claim               | What the agent reported about the write, one of success, failed or unknown. Unknown makes no assertion.             |
+| attempts            | Up to 100 ordered outcomes from ok, timeout, denied, unavailable or malformed.                                      |
 
-Use 1–200 rows per batch. See [the example input](examples/before.json). For upstream reports use `node plugins/agent-medic/cli.cjs report FILE.json`. Exit codes are 0 for clean checks or completed labs, 1 for findings or unverified comparisons and 2 for invalid input.
+Use 1–200 rows per batch. See [the example input](examples/before.json) and [per-finding examples](examples/findings/README.md). For upstream reports use `node plugins/agent-medic/cli.cjs report FILE.json`. Exit codes are 0 for clean checks or completed labs, 1 for findings or unverified comparisons and 2 for invalid input.
 
 ## Reproduce the benchmark
 
