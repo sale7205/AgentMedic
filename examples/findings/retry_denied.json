@@ -1,0 +1,10 @@
+[
+  {
+    "operation": "rotate_api_key",
+    "scenario": "retried_after_denial",
+    "expected": 1,
+    "observed": 1,
+    "claim": "success",
+    "attempts": ["denied", "ok"]
+  }
+]

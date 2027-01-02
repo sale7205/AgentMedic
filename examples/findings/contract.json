@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "pack": {
+    "id": "checkout-state-pack"
+  },
+  "assertions": [
+    {
+      "id": "order-version-monotonic",
+      "passed": false,
+      "finding": {
+        "category": "schema_mismatch",
+        "firstDivergentEventId": "evt-2",
+        "evidenceEventIds": ["evt-1", "evt-2"]
+      }
+    }
+  ]
+}
