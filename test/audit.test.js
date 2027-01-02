@@ -116,3 +116,18 @@ test("audit counts each finding without counting an intent twice", () => {
 test("a clean audit has no finding counts", () => {
   assert.deepEqual(audit([ok]).byCode, {});
 });
+
+test("repeated operation and scenario error names both labels without echoing trace fields", () => {
+  const repeated = { ...ok, observed: 2, claim: "failed", attempts: ["denied", "timeout"] };
+  assert.throws(
+    () => audit([ok, repeated]),
+    (err) => {
+      assert.match(err.message, /\bticket\b/);
+      assert.match(err.message, /\blost_reply\b/);
+      assert.doesNotMatch(err.message, /denied|timeout|observed|failed/);
+      return true;
+    },
+  );
+  const differentScenario = { ...ok, scenario: "other_scenario" };
+  assert.equal(audit([ok, differentScenario]).total, 2);
+});

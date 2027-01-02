@@ -43,7 +43,7 @@ export function audit(input) {
     const key = JSON.stringify([operation, scenario]);
     if (seen.has(key))
       throw Error(
-        "Repeated operation and scenario. Aggregate attempts per intent.",
+        `Repeated operation and scenario (${operation}, ${scenario}). Aggregate attempts per intent.`,
       );
     seen.add(key);
     const codes = [];
