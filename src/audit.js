@@ -59,7 +59,13 @@ export function audit(input) {
     return { ...row, findings: codes.map(finding) };
   });
   const failed = results.filter((r) => r.findings.length).length;
-  return { total: results.length, failed, results };
+  const byCode = {};
+  for (const { findings } of results) {
+    for (const { code } of findings) {
+      byCode[code] = (byCode[code] ?? 0) + 1;
+    }
+  }
+  return { total: results.length, failed, results, byCode };
 }
 export function compare(before, after) {
   const a = audit(before),

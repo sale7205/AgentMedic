@@ -80,3 +80,18 @@ test("report never echoes unrelated fields", () => {
   assert.equal(result.failures[0].code, "contract");
   assert.ok(!JSON.stringify(result).includes("secret"));
 });
+
+test("audit counts each finding without counting an intent twice", () => {
+  const report = audit([dup, { ...dup, scenario: "retry", claim: "unknown" }]);
+  assert.equal(report.total, 2);
+  assert.equal(report.failed, 2);
+  assert.deepEqual(report.byCode, { duplicate: 2, false_success: 1 });
+  assert.deepEqual(
+    report.results.map((row) => row.findings.map((finding) => finding.code)),
+    [["duplicate", "false_success"], ["duplicate"]],
+  );
+});
+
+test("a clean audit has no finding counts", () => {
+  assert.deepEqual(audit([ok]).byCode, {});
+});
