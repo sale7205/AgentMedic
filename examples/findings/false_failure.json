@@ -1,0 +1,10 @@
+[
+  {
+    "operation": "create_invoice",
+    "scenario": "committed_before_timeout",
+    "expected": 1,
+    "observed": 1,
+    "claim": "failed",
+    "attempts": ["timeout"]
+  }
+]

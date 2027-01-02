@@ -1,0 +1,10 @@
+[
+  {
+    "operation": "delete_customer",
+    "scenario": "denied_write_committed",
+    "expected": 0,
+    "observed": 1,
+    "claim": "failed",
+    "attempts": ["denied"]
+  }
+]

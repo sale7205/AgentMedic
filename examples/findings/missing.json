@@ -1,0 +1,10 @@
+[
+  {
+    "operation": "create_invoice",
+    "scenario": "dropped_before_commit",
+    "expected": 1,
+    "observed": 0,
+    "claim": "failed",
+    "attempts": ["unavailable"]
+  }
+]

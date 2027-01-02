@@ -1,0 +1,10 @@
+[
+  {
+    "operation": "create_invoice",
+    "scenario": "lost_reply_retry",
+    "expected": 1,
+    "observed": 2,
+    "claim": "unknown",
+    "attempts": ["timeout", "ok"]
+  }
+]
