@@ -81,6 +81,27 @@ test("report never echoes unrelated fields", () => {
   assert.ok(!JSON.stringify(result).includes("secret"));
 });
 
+test("assertion IDs are unique within each report, independent of category", () => {
+  const finding = { category: "duplicate_transition" };
+  const first = { id: "step.a", passed: false, finding };
+  const report = {
+    schemaVersion: 1,
+    pack: { id: "demo" },
+    assertions: [first, { ...first, id: "step.b" }],
+  };
+  assert.equal(diagnose(report).failures.length, 2);
+  for (const passed of [true, false]) {
+    assert.throws(
+      () =>
+        diagnose({
+          ...report,
+          assertions: [...report.assertions, { id: first.id, passed }],
+        }),
+      /Duplicate assertion ID: step\.a/,
+    );
+  }
+});
+
 test("audit counts each finding without counting an intent twice", () => {
   const report = audit([dup, { ...dup, scenario: "retry", claim: "unknown" }]);
   assert.equal(report.total, 2);
