@@ -43,6 +43,18 @@ test(
     assert.ok(
       (await call("verify_repair", { before, after: after.slice(1) })).isError,
     );
+    const duplicate = await call("diagnose_report", {
+      report: {
+        schemaVersion: 1,
+        pack: { id: "demo" },
+        assertions: [
+          { id: "step.a", passed: true },
+          { id: "step.a", passed: false },
+        ],
+      },
+    });
+    assert.ok(duplicate.isError);
+    assert.match(duplicate.content[0].text, /Duplicate assertion ID: step\.a/);
     assert.ok((await call("audit_runs", { runs: [] })).isError);
     for (const report of JSON.parse(
       fs.readFileSync("benchmarks/reports.json"),

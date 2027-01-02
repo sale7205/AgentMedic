@@ -105,7 +105,20 @@ export const report = z.object({
       }),
     )
     .min(1)
-    .max(200),
+    .max(200)
+    .superRefine((assertions, ctx) => {
+      const seen = new Set();
+      for (const [index, { id }] of assertions.entries()) {
+        if (seen.has(id)) {
+          ctx.addIssue({
+            code: "custom",
+            path: [index, "id"],
+            message: `Duplicate assertion ID: ${id}`,
+          });
+        }
+        seen.add(id);
+      }
+    }),
 });
 export function diagnose(input) {
   const r = report.parse(input);
